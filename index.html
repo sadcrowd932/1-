@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>班级练习完成打卡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background: #f9fbfc;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .student-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .student {
+            width: 100px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .icon {
+            font-size: 50px;
+            margin-bottom: 8px;
+            transition: transform 0.2s;
+        }
+
+        .student:hover .icon {
+            transform: scale(1.1);
+        }
+
+        .name {
+            font-size: 15px;
+            color: #34495e;
+        }
+
+        .seed .icon::before {
+            content: "🌱";
+        }
+
+        .flower .icon::before {
+            content: "🌸";
+        }
+    </style>
+</head>
+<body>
+    <div class="title">班级练习完成打卡</div>
+    <div class="student-container" id="list"></div>
+
+    <script>
+        const students = [
+            "蔡安淇","蔡雨珊","陈以诺","陈昱斌","陈梓丹",
+            "程景妍","杜若凌","樊思茵","范梓朗","范梓瑜",
+            "方烁","方煜文","何翰懿","黄艺博","简朗庭",
+            "邝心冉","兰砚溪","李承佑","栗翌诚","林听心",
+            "林彦珩","刘隽竹","刘谦牧","刘书萌","刘元琛",
+            "龙泽铭","骆皓洋","欧阳婧潼","彭珈琪","汪诗妍",
+            "王予瑶","王粤之","温芯瑜","许博衍","曾昱皓",
+            "郑子宁","钟楷霖","朱晨希","朱晨馨","卓雨萱",
+            "黄伊萌","周海铭"
+        ];
+
+        const container = document.getElementById("list");
+        function renderList() {
+            container.innerHTML = "";
+            students.forEach(name => {
+                const div = document.createElement("div");
+                div.className = "student seed";
+                const icon = document.createElement("div");
+                icon.className = "icon";
+                const nameEl = document.createElement("div");
+                nameEl.className = "name";
+                nameEl.innerText = name;
+                div.append(icon, nameEl);
+                div.onclick = () => div.classList.toggle("flower");
+                container.appendChild(div);
+            });
+        }
+        renderList();
+    </script>
+</body>
+</html>
